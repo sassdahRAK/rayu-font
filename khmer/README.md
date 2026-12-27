@@ -5,7 +5,8 @@
 and numerals were traced from the Rayu Khmer brand sheets and are set on the
 Kantumruy Pro Regular skeleton (GSUB/GPOS/GDEF preserved), so Khmer shaping —
 coeng subscripts, pre-base vowels, stacked signs and post forms — works in
-every OpenType-aware app. Dependent vowels, diacritics, coeng subscripts,
+OpenType-aware desktop apps and browsers that support Khmer shaping.
+Dependent vowels, diacritics, coeng subscripts,
 punctuation/symbols, independent vowels and the archaic letters use genuine
 OFL **Kantumruy Pro Bold** component outlines (weight-matched to the Rayu
 bold consonants) because the v2.310 traces of those components were
@@ -77,9 +78,12 @@ the new font into `~/Library/Fonts`. Manual alternative:
 2. Or copy it to `C:\Windows\Fonts` (all users) / `%LOCALAPPDATA%\Microsoft\Windows\Fonts` (current user).
 
 ### Google Docs / Google Slides
-1. In Google Docs choose **File → Settings → Add fonts**.
-2. In **Upload** select `RayuKhmer-Regular.ttf`.
-3. The font appears as **Rayu Khmer** in the font menu (if it doesn't, reload the document).
+Google Docs on the web does **not** accept local font uploads: its font menu
+only offers the Google Fonts catalog (plus custom fonts provisioned by a
+Google Workspace administrator). For writing in Google Docs / Slides on the
+web, use a Google Fonts Khmer family such as Kantumruy Pro or Noto Sans Khmer.
+Rayu Khmer can be used in desktop apps that read installed fonts (see above)
+and on web pages via `@font-face` (see Web below).
 
 ### Microsoft Word / PowerPoint
 - After installing (Windows or macOS above), restart Word; **Rayu Khmer** appears in the font list for both Khmer and Latin text.

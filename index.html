@@ -1507,7 +1507,7 @@ html[lang="km"] .footer-top { font-size: 13px; }
               <span data-i18n="dlKhmerWoff">Download Rayu Khmer WOFF</span>
             </a>
           </div>
-          <p class="dl-color-note" data-i18n="dlColorNote">The preview on this page uses Rayu Custom Color (COLR v0 cyan accents). The monochrome TTF has no colour layers, so apps that ignore COLR — such as Google Docs and Word — show clean single-colour outlines.</p>
+          <p class="dl-color-note" data-i18n="dlColorNote">The preview uses Rayu Custom Color (COLR v0 cyan accents). Use Regular for monochrome, and Color for apps that support colour fonts.</p>
           <p class="dl-meta" data-i18n="dlMeta">TrueType · WOFF · Weight 400 · Rayu Custom Color + Rayu Khmer v2.320 · Offline ready</p>
         </div>
         <div class="dl-code">
@@ -1670,7 +1670,7 @@ html[lang="km"] .footer-top { font-size: 13px; }
       dlText: 'RayuCustom ships as <code>RayuCustom-Regular.ttf</code> (monochrome) and <code>RayuCustom-Color.ttf</code> (COLR v0 cyan accents for web and graphics), with WOFF companions for the web. The Khmer companion, Rayu Khmer v2.320 (OFL), ships as <code>RayuKhmer-Regular.ttf</code> and <code>RayuKhmer-Regular.woff</code>. Nothing on this page is fetched from a network — every font here is embedded.',
       dlTtfLong: 'Rayu Custom TTF (monochrome)',
       dlColorTtfLong: 'Rayu Custom Color TTF (cyan accents, web/graphics)',
-      dlColorNote: 'The preview on this page uses Rayu Custom Color (COLR v0 cyan accents). The monochrome TTF has no colour layers, so apps that ignore COLR — such as Google Docs and Word — show clean single-colour outlines.',
+      dlColorNote: 'The preview uses Rayu Custom Color (COLR v0 cyan accents). Use Regular for monochrome, and Color for apps that support colour fonts.',
       dlWoff: 'Download WOFF',
       dlKhmerTtf: 'Download RayuKhmer-Regular.ttf',
       dlKhmerWoff: 'Download Rayu Khmer WOFF',
@@ -1760,7 +1760,7 @@ html[lang="km"] .footer-top { font-size: 13px; }
       dlText: 'RayuCustom មានជា <code>RayuCustom-Regular.ttf</code> (ពណ៌ទោល) និង <code>RayuCustom-Color.ttf</code> (ពណ៌ខៀវ COLR v0 សម្រាប់គេហទំព័រ និងក្រាហ្វិក) ព្រមទាំងឯកសារ WOFF សម្រាប់គេហទំព័រ។ ពុម្ពអក្សរខ្មែរ Rayu Khmer v2.320 (OFL) មានជា <code>RayuKhmer-Regular.ttf</code> និង <code>RayuKhmer-Regular.woff</code>។ គ្មានអ្វីនៅទំព័រនេះត្រូវបានទាញពីបណ្តាញទេ — ពុម្ពអក្សរទាំងអស់ត្រូវបានបញ្ចូលក្នុងឯកសារនេះរួចហើយ។',
       dlTtfLong: 'Rayu Custom TTF (ពណ៌ទោល)',
       dlColorTtfLong: 'Rayu Custom Color TTF (ពណ៌ខៀវ សម្រាប់គេហទំព័រ/ក្រាហ្វិក)',
-      dlColorNote: 'ការបង្ហាញលើទំព័រនេះប្រើ Rayu Custom Color (ពណ៌ខៀវ COLR v0)។ ឯកសារ TTF ពណ៌ទោលគ្មានស្រទាប់ពណ៌ ដូច្នេះកម្មវិធីដែលមិនគាំទ្រ COLR — ដូចជា Google Docs និង Word — នឹងបង្ហាញជាបន្ទាត់ពណ៌តែមួយ។',
+      dlColorNote: 'ការបង្ហាញលើទំព័រនេះប្រើ Rayu Custom Color (ពណ៌ខៀវ COLR v0)។ ប្រើ Regular សម្រាប់ពណ៌ទោល និង Color សម្រាប់កម្មវិធីដែលគាំទ្រពុម្ពអក្សរពណ៌។',
       dlWoff: 'ទាញយក WOFF',
       dlKhmerTtf: 'ទាញយក RayuKhmer-Regular.ttf',
       dlKhmerWoff: 'ទាញយក Rayu Khmer WOFF',
@@ -1859,7 +1859,7 @@ html[lang="km"] .footer-top { font-size: 13px; }
   function queueLayout() {
     if (fitQueued) return;
     fitQueued = true;
-    requestAnimationFrame(() => { fitQueued = false; scalePoster(); fitWidths(); fitHero(); resizeEditable(); });
+    requestAnimationFrame(() => { fitQueued = false; scalePoster(); fitWidths(); fitHero(); syncSizeLimit(false); resizeEditable(); });
   }
   if ('ResizeObserver' in window) new ResizeObserver(queueLayout).observe(document.body);
   window.addEventListener('resize', queueLayout);
@@ -1896,6 +1896,8 @@ html[lang="km"] .footer-top { font-size: 13px; }
   const sizeRange = document.getElementById('sizeRange');
   const sizeOut = document.getElementById('sizeOut');
   const testerMeta = document.getElementById('testerMeta');
+  const SIZE_MIN = 28;
+  const SIZE_MAX = 220;
   const DEFAULT_SIZE = 88;
   const DEFAULT_TEXT = {
     en: 'RAYUCODE CUSTOM',
@@ -1914,7 +1916,17 @@ html[lang="km"] .footer-top { font-size: 13px; }
      visitor's and survives resize; Reset restores this default. */
   function defaultSize() {
     const w = window.innerWidth || 0;
-    return w < 480 ? 42 : w < 700 ? 56 : DEFAULT_SIZE;
+    const base = w < 480 ? 42 : w < 700 ? 56 : DEFAULT_SIZE;
+    return Math.min(base, currentMaxSize());
+  }
+  /* Safe ceiling for the slider: the widest Khmer cluster in Rayu Khmer
+     measures about 1.52 em, so keeping the largest size at half the canvas
+     width leaves every coeng stack on one line. Desktop still reaches 220px;
+     narrow phones clamp lower and follow resize. */
+  function currentMaxSize() {
+    const cw = editable ? editable.clientWidth : 0;
+    if (!cw) return SIZE_MAX;
+    return Math.max(SIZE_MIN, Math.min(SIZE_MAX, Math.floor(cw / 2)));
   }
   const FIELD_SIZING = !!(window.CSS && CSS.supports && CSS.supports('field-sizing', 'content'));
   /* True while the canvas still shows the untouched language default;
@@ -1925,6 +1937,22 @@ html[lang="km"] .footer-top { font-size: 13px; }
     if (!sizeRange) return;
     const pct = ((sizeRange.value - sizeRange.min) / (sizeRange.max - sizeRange.min)) * 100;
     sizeRange.style.setProperty('--fill', pct.toFixed(1) + '%');
+  }
+  function syncSizeLimit(useDefault) {
+    if (!sizeRange) return 0;
+    const max = currentMaxSize();
+    sizeRange.min = String(SIZE_MIN);
+    sizeRange.max = String(max);
+    let value = useDefault ? defaultSize() : (Number(sizeRange.value) || defaultSize());
+    value = Math.max(SIZE_MIN, Math.min(max, Math.round(value)));
+    if (sizeRange.value !== String(value)) sizeRange.value = String(value);
+    const px = Number(sizeRange.value);
+    if (editable) {
+      if (editable.style.fontSize !== px + 'px') applySize(px);
+      else if (sizeOut) sizeOut.textContent = px + ' px';
+    }
+    paintRange();
+    return px;
   }
   function resizeEditable() {
     if (!editable) return;
@@ -1986,10 +2014,7 @@ html[lang="km"] .footer-top { font-size: 13px; }
   });
   const resetBtn = document.getElementById('resetTester');
   if (resetBtn) resetBtn.addEventListener('click', () => {
-    const size = defaultSize();
-    if (sizeRange) sizeRange.value = String(size);
-    paintRange();
-    applySize(size);
+    syncSizeLimit(true);
     setText(defaultText(), true);
   });
 
@@ -2163,10 +2188,7 @@ html[lang="km"] .footer-top { font-size: 13px; }
   } catch (err) { /* storage unavailable */ }
 
   applyLang(savedLang, false);
-  const bootSize = defaultSize();
-  if (sizeRange) sizeRange.value = String(bootSize);
-  paintRange();
-  applySize(bootSize);
+  syncSizeLimit(true);
   syncKhmer();
   updateMeta();
   resizeEditable();

@@ -4,17 +4,17 @@ The official **Rayu** typefaces by RayuCode: the Rayu Custom type specimen page 
 
 ## Fonts
 
-- **Rayu Custom v1.200** — the RayuCode brand display typeface. Monochrome TrueType, Docs-safe export (fsType 0), full Latin + Khmer sign coverage (។ U+17D4, ៖ U+17D6), baseline-aligned punctuation.
+- **Rayu Custom v1.200** — the RayuCode brand display typeface. Monochrome TrueType with installable embedding (fsType 0), full Latin + Khmer sign coverage (។ U+17D4, ៖ U+17D6), baseline-aligned punctuation.
   - `RayuCustom-Regular.ttf` — TrueType font for desktop use
   - `RayuCustom-Regular.woff` — WOFF font for the web
 - **Rayu Custom Color v1.200** — optional web colour companion (COLR v0 + CPAL v1, cyan accent #35c9e6). The monochrome Regular remains the primary, fully editable font.
   - `RayuCustom-Color.ttf` — COLR/CPAL TrueType for supported browsers & design tools
   - `RayuCustom-Color.woff` — WOFF font for the web
-- **Rayu Khmer v2.320** — the Khmer companion to Rayu Custom (543 glyphs, Khmer U+1780–U17FF, SIL OFL 1.1). Rayu-traced base consonants and numerals sit on the Kantumruy Pro Regular skeleton (GSUB/GPOS/GDEF preserved), while dependent vowels, diacritics, coeng subscripts, symbols and other components use genuine Kantumruy Pro Bold outlines. The preserved layout data drives Khmer shaping (coeng subscripts, pre-base vowels, stacked signs) in OpenType-aware apps and browsers. Latin is copied from Rayu Custom v1.200.
+- **Rayu Khmer v2.320** — the Khmer companion to Rayu Custom (543 glyphs, Khmer U+1780–U17FF, SIL OFL 1.1). Rayu-traced base consonants and numerals sit on the Kantumruy Pro Regular skeleton (GSUB/GPOS/GDEF preserved), while dependent vowels, diacritics, coeng subscripts, symbols and other components use genuine Kantumruy Pro Bold outlines. The preserved layout data drives Khmer shaping (coeng subscripts, pre-base vowels, stacked signs) in OpenType-aware apps and browsers that support Khmer shaping. Latin is copied from Rayu Custom v1.200.
   - `khmer/RayuKhmer-Regular.ttf` — installable TrueType font
   - `khmer/RayuKhmer-Regular.woff` — WOFF font for the web
   - `khmer/install-fonts.sh` — macOS installer (with backup)
-  - `khmer/OFL.txt`, `khmer/README.md` — license + install notes (macOS, Windows, Word, web, and Google Docs font upload)
+  - `khmer/OFL.txt`, `khmer/README.md` — license + install notes (macOS, Windows, Word, web; Google Docs on the web cannot load local font files)
 
 ### Install (desktop)
 
