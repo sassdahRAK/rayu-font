@@ -10,11 +10,11 @@ The official **Rayu** typefaces by RayuCode: the Rayu Custom type specimen page 
 - **Rayu Custom Color v1.200** — optional web colour companion (COLR v0 + CPAL v1, cyan accent #35c9e6). The monochrome Regular remains the primary, fully editable font.
   - `RayuCustom-Color.ttf` — COLR/CPAL TrueType for supported browsers & design tools
   - `RayuCustom-Color.woff` — WOFF font for the web
-- **Rayu Khmer v2.300** — the Khmer companion to Rayu Custom (543 glyphs, Khmer U+1780–U17FF, SIL OFL 1.1). Built on the Kantumruy Pro skeleton so Khmer shaping (coeng subscripts, pre-base vowels, stacked signs) works in every OpenType-aware app. Latin is copied from Rayu Custom v1.200.
+- **Rayu Khmer v2.320** — the Khmer companion to Rayu Custom (543 glyphs, Khmer U+1780–U17FF, SIL OFL 1.1). Rayu-traced base consonants and numerals sit on the Kantumruy Pro Regular skeleton (GSUB/GPOS/GDEF preserved), while dependent vowels, diacritics, coeng subscripts, symbols and other components use genuine Kantumruy Pro Bold outlines. The preserved layout data drives Khmer shaping (coeng subscripts, pre-base vowels, stacked signs) in OpenType-aware apps and browsers. Latin is copied from Rayu Custom v1.200.
   - `khmer/RayuKhmer-Regular.ttf` — installable TrueType font
   - `khmer/RayuKhmer-Regular.woff` — WOFF font for the web
   - `khmer/install-fonts.sh` — macOS installer (with backup)
-  - `khmer/OFL.txt`, `khmer/README.md` — license + full install instructions (macOS, Windows, Google Docs, Word, web)
+  - `khmer/OFL.txt`, `khmer/README.md` — license + install notes (macOS, Windows, Word, web, and Google Docs font upload)
 
 ### Install (desktop)
 
@@ -30,15 +30,15 @@ The official **Rayu** typefaces by RayuCode: the Rayu Custom type specimen page 
 - `RayuCustom-Regular.woff` — Rayu Custom Regular, WOFF font for the web
 - `RayuCustom-Color.ttf` — Rayu Custom Color, COLR v0 + CPAL v1 colour font (optional web companion)
 - `RayuCustom-Color.woff` — Rayu Custom Color, WOFF font for the web
-- `khmer/` — Rayu Khmer v2.300: `RayuKhmer-Regular.ttf` / `.woff`, `install-fonts.sh`, `OFL.txt`, `README.md`
+- `khmer/` — Rayu Khmer v2.320: `RayuKhmer-Regular.ttf` / `.woff`, `install-fonts.sh`, `OFL.txt`, `README.md`
 - `vercel.json` — static hosting configuration for Vercel
 
 ## Features
 
 - Rayu Custom type specimen with live tester and glyph/specimen sections
-- Khmer + English pairing: the page embeds Kantumruy Pro (OFL) for Khmer text alongside Rayu Custom for Latin
+- Display vs. UI pairing: headings and specimens use Rayu Custom (Latin) and Rayu Khmer v2.320 (Khmer) as display faces, while UI and reading text uses the system sans for English and embedded Kantumruy Pro (OFL) for Khmer
 - Bilingual UI (English / ខ្មែរ) with an instant language toggle
-- One-click font downloads: `RayuCustom-Regular.ttf` and `RayuCustom-Regular.woff`
+- One-click font downloads: Rayu Custom, Rayu Custom Color, and Rayu Khmer v2.320 (TTF / WOFF)
 - Works offline: fonts, logo, and all page assets are embedded or locally hosted — no external requests
 
 ## Deploy on Vercel
