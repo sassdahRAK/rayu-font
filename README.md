@@ -1,12 +1,36 @@
-# Rayu Custom — Type Specimen
+# Rayu Type — Fonts & Type Specimen
 
-The official **Rayu Custom** typeface specimen page: a single, self-contained static site for previewing, testing, and downloading the Rayu Custom font.
+The official **Rayu** typefaces by RayuCode: the Rayu Custom type specimen page plus downloadable font files — a single, self-contained static site for previewing, testing, and downloading the fonts.
+
+## Fonts
+
+- **Rayu Custom v1.200** — the RayuCode brand display typeface. Monochrome TrueType, Docs-safe export (fsType 0), full Latin + Khmer sign coverage (។ U+17D4, ៖ U+17D6), baseline-aligned punctuation.
+  - `RayuCustom-Regular.ttf` — TrueType font for desktop use
+  - `RayuCustom-Regular.woff` — WOFF font for the web
+- **Rayu Custom Color v1.200** — optional web colour companion (COLR v0 + CPAL v1, cyan accent #35c9e6). The monochrome Regular remains the primary, fully editable font.
+  - `RayuCustom-Color.ttf` — COLR/CPAL TrueType for supported browsers & design tools
+  - `RayuCustom-Color.woff` — WOFF font for the web
+- **Rayu Khmer v2.300** — the Khmer companion to Rayu Custom (543 glyphs, Khmer U+1780–U17FF, SIL OFL 1.1). Built on the Kantumruy Pro skeleton so Khmer shaping (coeng subscripts, pre-base vowels, stacked signs) works in every OpenType-aware app. Latin is copied from Rayu Custom v1.200.
+  - `khmer/RayuKhmer-Regular.ttf` — installable TrueType font
+  - `khmer/RayuKhmer-Regular.woff` — WOFF font for the web
+  - `khmer/install-fonts.sh` — macOS installer (with backup)
+  - `khmer/OFL.txt`, `khmer/README.md` — license + full install instructions (macOS, Windows, Google Docs, Word, web)
+
+### Install (desktop)
+
+1. Download `RayuCustom-Regular.ttf` (and optionally `RayuCustom-Color.ttf`).
+2. macOS: double-click the file and choose **Install Font**.
+3. Windows: right-click the file → **Install for all users**.
+4. Linux: copy to `~/.local/share/fonts/` and run `fc-cache -f`.
 
 ## What's inside
 
 - `index.html` — the type specimen page (fully self-contained, zero build step)
 - `RayuCustom-Regular.ttf` — Rayu Custom Regular, TrueType font for desktop use
 - `RayuCustom-Regular.woff` — Rayu Custom Regular, WOFF font for the web
+- `RayuCustom-Color.ttf` — Rayu Custom Color, COLR v0 + CPAL v1 colour font (optional web companion)
+- `RayuCustom-Color.woff` — Rayu Custom Color, WOFF font for the web
+- `khmer/` — Rayu Khmer v2.300: `RayuKhmer-Regular.ttf` / `.woff`, `install-fonts.sh`, `OFL.txt`, `README.md`
 - `vercel.json` — static hosting configuration for Vercel
 
 ## Features
