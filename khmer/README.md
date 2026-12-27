@@ -1,4 +1,4 @@
-# Rayu Khmer — Regular (v2.300)
+# Rayu Khmer — Regular (v2.310)
 
 `RayuKhmer-Regular.ttf` / `RayuKhmer-Regular.woff` is the Khmer companion to
 **Rayu Custom** (the RayuCode Latin typeface). The Khmer letterforms were
@@ -11,7 +11,7 @@ OpenType-aware app. Latin is copied from `RayuCustom-Regular.ttf` v1.200.
 | --- | --- |
 | Family / style | Rayu Khmer · Regular |
 | PostScript name | RayuKhmer-Regular |
-| Version | 2.300 |
+| Version | 2.310 |
 | Units per em | 1000 (hhea asc/desc 980 / −420; usWin 985 / 468) |
 | fsType | 0 (installable embedding) |
 | Coverage | Khmer U+1780–U17FF (114 assigned codepoints, incl. ។ ៕ ៖ ៛ ៜ ៗ, divination numerals U+17F0–17F9), Latin A–Z a–z, digits, punctuation `.,:;!?` |
